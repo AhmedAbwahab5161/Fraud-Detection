@@ -1,0 +1,69 @@
+schema: '2.0'
+stages:
+  feature_engineering:
+    cmd: python src/create_fe_model.py --config_path src/config.yaml
+    deps:
+    - path: data/raw
+      hash: md5
+      md5: 26a595de8c32cce09174f0d91250f56b.dir
+      size: 1354953156
+      nfiles: 5
+    - path: src/config.yaml
+      hash: md5
+      md5: e1c9f090b48e89ba407003c68b4feec2
+      size: 1945
+    - path: src/create_fe_model.py
+      hash: md5
+      md5: 56fe198f8522fa5e8198419762405824
+      size: 1864
+    - path: src/data_loader.py
+      hash: md5
+      md5: da8a32bb451dfa0da501c37c854a0510
+      size: 1416
+    - path: src/features_engineering.py
+      hash: md5
+      md5: b772243ff4c8d0c658075ed4cb3d23df
+      size: 3872
+    - path: src/logger_setup.py
+      hash: md5
+      md5: 937ab5d5664b59eeb1ac2ca1e8b67273
+      size: 645
+    outs:
+    - path: data/proceed
+      hash: md5
+      md5: 6594a26fb22adc34e5822399bbb312fe.dir
+      size: 288548774
+      nfiles: 2
+    - path: outputs/feature_engineering.joblib
+      hash: md5
+      md5: a9da6d99b170856b35fd9fba64d57da9
+      size: 473555
+  train_model:
+    cmd: python src/train_model.py --config_file src/config_model.yaml
+    deps:
+    - path: data/proceed
+      hash: md5
+      md5: 6594a26fb22adc34e5822399bbb312fe.dir
+      size: 288548774
+      nfiles: 2
+    - path: src/config_model.yaml
+      hash: md5
+      md5: 6fc07ad52da707c1d376c6dd1bb759a1
+      size: 3225
+    - path: src/create_pipeline.py
+      hash: md5
+      md5: 0b41aa90faaccebba7511f2a1d2cf059
+      size: 3283
+    - path: src/logger_setup.py
+      hash: md5
+      md5: 937ab5d5664b59eeb1ac2ca1e8b67273
+      size: 645
+    - path: src/train_model.py
+      hash: md5
+      md5: 3873e1ba3ddb6f93bd422efe909fdce6
+      size: 4160
+    outs:
+    - path: outputs/fraud_detection_pipeline.joblib
+      hash: md5
+      md5: 48ce1a8757b888eea50d1a29d213351a
+      size: 7174527
