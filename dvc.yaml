@@ -1,0 +1,24 @@
+stages:
+  feature_engineering:
+    cmd: python src/create_fe_model.py --config_path src/config.yaml
+    deps:
+      - src/create_fe_model.py
+      - src/config.yaml
+      - src/features_engineering.py
+      - src/data_loader.py
+      - src/logger_setup.py
+      - data/raw
+    outs:
+      - data/proceed
+      - outputs/feature_engineering.joblib
+
+  train_model:
+    cmd: python src/train_model.py --config_file src/config_model.yaml
+    deps:
+      - src/train_model.py
+      - src/config_model.yaml
+      - src/create_pipeline.py
+      - src/logger_setup.py
+      - data/proceed
+    outs:
+      - outputs/fraud_detection_pipeline.joblib
