@@ -13,11 +13,12 @@ def load_config(config_path="config.yaml"):
     
 class FeatureEngineering(BaseEstimator, TransformerMixin):
     def __init__(self , config_path="config.yaml"):
+        self.config_path = config_path 
         self.card_means = None
         self.global_mean = None
         self.rare_addr1 = None  
 
-        config = load_config(config_path) 
+        config = load_config(self.config_path) 
         logger.info(f"Config loaded from {config_path}")
 
         self.vendor_map = {}
